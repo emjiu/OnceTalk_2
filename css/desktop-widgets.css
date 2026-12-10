@@ -1,0 +1,614 @@
+/* ===== 自定义桌面 ===== */
+
+#desktop {
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  padding: 0 !important;
+  touch-action: none;
+}
+
+/* 桌面应用图标 */
+/* 拖拽重排时的平滑滑动过渡 */
+#desktop .app-icon,
+#desktop .desktop-widget,
+#desktop .desktop-folder {
+  transition: left .18s ease, top .18s ease;
+}
+
+/* 被拖动的元素关闭过渡，保证跟手无延迟 */
+#desktop .app-icon.dragging,
+#desktop .desktop-widget.dragging {
+  transition: none;
+}
+
+#desktop .app-icon {
+  position: absolute;
+  width: 65px;
+  z-index: 5;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#desktop .app-icon .icon {
+  width: 60px;
+  height: 60px;
+}
+
+/* 编辑模式晃动 */
+#desktop.editing .app-icon {
+  animation: iconShake .22s infinite alternate ease-in-out;
+}
+
+@keyframes iconShake {
+  from { transform: rotate(-1.5deg); }
+  to { transform: rotate(1.5deg); }
+}
+
+/* 编辑工具栏 */
+#desktopEditTools {
+  display: none;
+  position: absolute;
+  top: 45px;
+  left: 12px;
+  right: 12px;
+  z-index: 1000;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+#desktop.editing #desktopEditTools {
+  display: flex;
+}
+
+#desktopEditTools button {
+  pointer-events: auto;
+  border: 0;
+  border-radius: 22px;
+  background: rgba(255,255,255,.85);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  padding: 10px 17px;
+  font-size: 13px;
+  color: #222;
+  box-shadow: 0 3px 12px #0002;
+}
+
+/* 小组件容器 */
+#desktopWidgetLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.desktop-widget {
+  position: absolute;
+  width: 44%;
+  min-height: 125px;
+  background: rgba(255,255,255,.94);
+  border: 1px solid rgba(220,220,220,.7);
+  border-radius: 25px;
+  padding: 13px;
+  color: #333;
+  overflow: hidden;
+  pointer-events: auto;
+  box-shadow: 0 3px 12px #0001;
+  touch-action: none;
+  user-select: none;
+}
+
+#desktop.editing .desktop-widget {
+  outline: 2px dashed rgba(255,255,255,.8);
+}
+
+/* 个人主页组件 */
+.widget-profile {
+  width: 92%;
+  min-height: 290px;
+  padding: 0;
+  text-align: center;
+}
+
+.widget-cover {
+  width: 100%;
+  height: 115px;
+  background: #ddd center/cover;
+}
+
+.widget-avatar {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #ddd;
+  border: 3px solid white;
+  margin-top: -40px;
+  position: relative;
+}
+
+.widget-profile-content {
+  padding: 0 12px 18px;
+}
+
+.widget-profile h3 {
+  font-size: 19px;
+  margin: 9px 0 5px;
+}
+
+.widget-profile p {
+  font-size: 12px;
+  color: #888;
+  margin: 5px 0;
+  word-break: break-word;
+}
+
+/* 数字文字卡片 */
+.widget-number {
+  width: 44%;
+  min-height: 170px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.widget-number strong {
+  font-size: 38px;
+  text-align: right;
+}
+
+.widget-number p {
+  font-size: 13px;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+/* 横向资料卡 */
+.widget-horizontal {
+  width: 92%;
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.widget-horizontal img {
+  width: 75px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.widget-horizontal .widget-lines {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+
+/* 圆形照片组件 */
+.widget-photo {
+  width: 44%;
+  text-align: center;
+}
+
+.widget-photo img {
+  width: 105px;
+  height: 105px;
+  max-width: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.widget-photo h3 {
+  font-size: 15px;
+  margin: 10px 0;
+}
+
+/* 四宫格组件 */
+.widget-grid {
+  width: 92%;
+  min-height: 185px;
+  display: grid;
+  grid-template-columns: 1fr 85px 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 9px;
+  align-items: center;
+  text-align: center;
+}
+
+.widget-grid img {
+  width: 75px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 50%;
+  grid-column: 2;
+  grid-row: 1 / 3;
+}
+
+.widget-grid span {
+  padding: 12px 5px;
+  border-radius: 20px;
+  background: #eee;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+/* 编辑弹窗 */
+#desktopWidgetEditor {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0,0,0,.45);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+#desktopWidgetEditor.show {
+  display: flex;
+}
+
+.widget-editor-panel {
+  width: 100%;
+  max-width: 400px;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: white;
+  border-radius: 24px;
+  padding: 20px;
+}
+
+.widget-editor-panel input,
+.widget-editor-panel textarea,
+.widget-editor-panel select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  margin: 7px 0 13px;
+  font-size: 14px;
+  background: #fafafa;
+}
+
+.widget-editor-panel label {
+  font-size: 13px;
+  color: #666;
+}
+
+.widget-editor-panel button {
+  border: none;
+  border-radius: 15px;
+  padding: 12px;
+  margin-top: 8px;
+  background: #222;
+  color: white;
+  width: 100%;
+}
+/* ===== iPhone 网格桌面与文件夹 ===== */
+
+#desktop .app-icon {
+  width: 65px;
+  position: absolute;
+  z-index: 5;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#desktopWidgetLayer {
+  z-index: 2;
+}
+
+.desktop-folder {
+  position: absolute;
+  width: 65px;
+  height: 85px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  z-index: 8;
+  cursor: pointer;
+}
+
+.desktop-folder-preview {
+  width: 60px;
+  height: 60px;
+  padding: 7px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.25);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 3px;
+  border: 1px solid rgba(255,255,255,.3);
+}
+
+.desktop-folder-preview span {
+  background: rgba(255,255,255,.8);
+  border-radius: 4px;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.desktop-folder-name {
+  color: white;
+  font-size: 12px;
+  margin-top: 5px;
+  text-shadow: 0 1px 3px #000;
+  max-width: 75px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+#desktopFolderOverlay {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 9998;
+  background: rgba(0,0,0,.35);
+  backdrop-filter: blur(8px);
+  align-items: center;
+  justify-content: center;
+}
+
+#desktopFolderOverlay.show {
+  display: flex;
+}
+
+.desktop-folder-panel {
+  width: 280px;
+  min-height: 200px;
+  max-height: 70vh;
+  overflow-y: auto;
+  border-radius: 25px;
+  padding: 20px;
+  background: rgba(245,245,245,.9);
+  backdrop-filter: blur(25px);
+}
+
+.desktop-folder-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.desktop-folder-header input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font-size: 17px;
+  font-weight: 600;
+  outline: none;
+}
+
+.desktop-folder-header button {
+  border: none;
+  background: transparent;
+  font-size: 22px;
+  padding: 4px 8px;
+}
+
+.desktop-folder-apps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px 10px;
+}
+
+.desktop-folder-app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.desktop-folder-app .icon {
+  width: 55px;
+  height: 55px;
+  border-radius: 13px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.desktop-folder-app .label {
+  font-size: 11px;
+  max-width: 75px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.desktop-folder-app button {
+  border: none;
+  background: rgba(0,0,0,.08);
+  border-radius: 10px;
+  padding: 4px 8px;
+  font-size: 11px;
+}
+
+.desktop-folder-hint {
+  font-size: 12px;
+  color: #888;
+  text-align: center;
+  margin-top: 15px;
+}
+
+#desktop .app-icon.dragging,
+.desktop-widget.dragging {
+  opacity: .85;
+  z-index: 500 !important;
+}
+
+.desktop-drop-target {
+  outline: 3px solid rgba(255,255,255,.9);
+  outline-offset: 4px;
+  border-radius: 15px;
+}
+
+/* =================================
+   OnceTalk 启动开屏
+================================= */
+
+#bootBlackScreen {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+
+  background: #f7f6f2;
+  z-index: 999999 !important;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .4s ease, visibility .4s ease;
+
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+#bootBlackScreen .once-splash-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  text-align: center;
+
+  animation: onceSplashIn 1s ease both;
+}
+
+.once-mark {
+  width: 66px;
+  height: 66px;
+  border: 2px solid #222;
+  border-radius: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-bottom: 25px;
+}
+
+.once-mark-inner {
+  width: 27px;
+  height: 27px;
+  border: 2px solid #222;
+  border-radius: 50%;
+  position: relative;
+}
+
+.once-mark-inner::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #222;
+  top: -5px;
+  right: -5px;
+}
+
+.once-brand {
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #222;
+}
+
+.once-tagline {
+  margin-top: 9px;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #999;
+}
+
+.once-loading {
+  width: 105px;
+  height: 2px;
+  background: #dedbd5;
+  margin-top: 45px;
+  overflow: hidden;
+}
+
+.once-loading-bar {
+  width: 35%;
+  height: 100%;
+  background: #333;
+  animation: onceLoading 2.4s ease-in-out infinite;
+}
+
+.once-welcome {
+  margin-top: 15px;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #aaa;
+}
+
+@keyframes onceSplashIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes onceLoading {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(310%);
+  }
+}
+
+/* =================================
+   OnceTalk 修复编辑组件输入时屏幕自动放大
+================================= */
+
+input,
+textarea,
+select {
+  font-size: 16px !important;
+}
+
+/* 防止编辑组件输入框触发 iOS 自动缩放 */
+.widget-editor input,
+.widget-editor textarea,
+.widget-editor select,
+.widget-edit input,
+.widget-edit textarea,
+.widget-edit select {
+  font-size: 16px !important;
+}
+
+

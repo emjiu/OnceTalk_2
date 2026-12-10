@@ -1,0 +1,331 @@
+/* =========================================================
+   OnceTalk · 统一奶油白 UI 视觉
+   以「全局美化」页面为基准：暖白底色、柔和卡片、圆角与轻阴影
+   仅调整视觉，不修改 HTML 结构、JS 事件或页面跳转
+========================================================= */
+:root {
+  --once-page: #faf9f8;
+  --once-card: #ffffff;
+  --once-text: #393535;
+  --once-subtext: #99918f;
+  --once-line: #f0ece9;
+  --once-accent: #b9a9c9;
+  --once-accent-soft: #f1edf5;
+  --once-shadow: 0 3px 15px rgba(55, 42, 35, .045);
+  --once-radius: 20px;
+}
+
+/* 所有应用页面统一底色与文字 */
+.view:not(#desktop):not(#chatRoom) {
+  background: var(--once-page);
+  color: var(--once-text);
+}
+.view:not(#desktop) .tab-content,
+.view:not(#desktop) .form-container,
+#wechatView .tab-content {
+  background: var(--once-page);
+}
+
+/* 顶部导航：轻量、干净、暖白 */
+.view:not(#desktop) > .nav-bar,
+.view:not(#desktop) > .moments-top-bar {
+  background: rgba(255,255,255,.94);
+  border-bottom: 1px solid rgba(230,224,220,.72);
+  box-shadow: 0 2px 10px rgba(55,42,35,.025);
+  color: var(--once-text);
+}
+.view:not(#desktop) .nav-bar .title,
+.view:not(#desktop) .moments-top-bar .title {
+  color: var(--once-text);
+  font-weight: 650;
+  letter-spacing: .2px;
+}
+.view:not(#desktop) .nav-bar .back-btn,
+.view:not(#desktop) .nav-bar .action-btn,
+.view:not(#desktop) .moments-top-bar .back-btn,
+.view:not(#desktop) .moments-top-bar .action-btn {
+  color: #6f6662;
+}
+
+/* 页面内容区 */
+.view:not(#desktop) .form-container {
+  padding: 18px 16px 36px;
+  gap: 14px;
+  -webkit-overflow-scrolling: touch;
+}
+.view:not(#desktop) .tab-content {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 表单分组卡片 */
+.view:not(#desktop) .form-container > .form-group {
+  background: var(--once-card);
+  border: 1px solid rgba(238,232,228,.8);
+  border-radius: 18px;
+  padding: 15px;
+  box-shadow: var(--once-shadow);
+}
+.view:not(#desktop) .form-group label {
+  color: #514945;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+.view:not(#desktop) .form-group input,
+.view:not(#desktop) .form-group textarea,
+.view:not(#desktop) .form-group select,
+.view:not(#desktop) .widget-editor-panel select,
+.view:not(#desktop) input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]),
+.view:not(#desktop) textarea,
+.view:not(#desktop) select {
+  border: 1px solid #eae5e1;
+  border-radius: 12px;
+  background: #fff;
+  color: #403a37;
+  box-shadow: inset 0 1px 2px rgba(55,42,35,.018);
+}
+.view:not(#desktop) input:focus,
+.view:not(#desktop) textarea:focus,
+.view:not(#desktop) select:focus {
+  border-color: #cbbdd8;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(185,169,201,.14);
+}
+
+/* 统一按钮：柔和圆角，保留原有 onclick */
+.view:not(#desktop) .submit-btn,
+.view:not(#desktop) .chat-btn,
+.view:not(#desktop) .send-btn {
+  border: 0;
+  border-radius: 13px;
+  background: #82738f;
+  color: #fff;
+  box-shadow: 0 3px 9px rgba(130,115,143,.16);
+  font-weight: 600;
+}
+.view:not(#desktop) .submit-btn:active,
+.view:not(#desktop) .chat-btn:active,
+.view:not(#desktop) .send-btn:active {
+  background: #70627d;
+  transform: scale(.985);
+}
+.view:not(#desktop) .delete-btn {
+  border: 1px solid #eadfe2;
+  border-radius: 13px;
+  background: #fff8f8;
+  color: #a4777d;
+}
+.view:not(#desktop) .delete-btn:active {
+  background: #f8eeee;
+}
+
+/* 列表行变成独立柔和卡片 */
+.view:not(#desktop) .list-item {
+  margin: 7px 12px;
+  padding: 13px;
+  border: 1px solid rgba(238,232,228,.8);
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(55,42,35,.035);
+}
+.view:not(#desktop) .list-item:active {
+  background: #f8f5f3;
+}
+.view:not(#desktop) .list-item .avatar,
+.view:not(#desktop) .me-avatar {
+  border-radius: 13px;
+}
+.view:not(#desktop) .list-item .name,
+.view:not(#desktop) .me-name {
+  color: #403936;
+}
+.view:not(#desktop) .list-item .desc,
+.view:not(#desktop) .me-wechat-id,
+.view:not(#desktop) .me-signature {
+  color: #9b918c;
+}
+.view:not(#desktop) .discover-list {
+  margin: 12px;
+  padding: 4px 0;
+  border: 1px solid rgba(238,232,228,.8);
+  border-radius: 18px;
+  background: #fff;
+  overflow: hidden;
+}
+.view:not(#desktop) .discover-item {
+  padding: 16px;
+  border-bottom: 1px solid #f3efec;
+  color: #514945;
+}
+.view:not(#desktop) .discover-item:last-child {
+  border-bottom: 0;
+}
+.view:not(#desktop) .me-profile-card {
+  margin: 12px;
+  padding: 20px;
+  border: 1px solid rgba(238,232,228,.8);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: var(--once-shadow);
+}
+
+/* 美化入口与图标编辑 */
+.theme-entry-card {
+  border: 1px solid #eee8e4;
+  border-radius: 20px;
+  padding: 20px 17px;
+  background: #fff;
+  box-shadow: var(--once-shadow);
+}
+.theme-entry-card:active {
+  background: #faf7f5;
+  transform: scale(.985);
+}
+.theme-entry-icon {
+  border-radius: 13px;
+  background: var(--once-accent-soft);
+}
+.theme-entry-title { color: var(--once-text); }
+.theme-entry-desc { color: var(--once-subtext); }
+.icon-preview { border-radius: 15px; }
+.avatar-uploader {
+  border: 1px dashed #d8cfd9;
+  border-radius: 16px;
+  background: #f8f5f9;
+}
+
+/* 微信聊天区域 */
+#chatRoom {
+  background: #f7f5f3;
+}
+#chatRoom .nav-bar {
+  background: rgba(255,255,255,.96);
+  border-bottom: 1px solid #eee8e4;
+}
+#chatRoom .chat-history {
+  background: #f7f5f3;
+  padding: 16px 13px;
+}
+#chatRoom .msg-avatar {
+  border-radius: 12px;
+}
+#chatRoom .bubble {
+  border-radius: 17px;
+  padding: 11px 14px;
+  line-height: 1.55;
+}
+#chatRoom .message.user .bubble {
+  background: #dcd3e5;
+  color: #39313f;
+  border: 1px solid #d3c8df;
+  box-shadow: 0 2px 7px rgba(75,60,85,.06);
+}
+#chatRoom .message.bot .bubble {
+  background: #fff;
+  color: #403a37;
+  border: 1px solid #eee8e4;
+  box-shadow: 0 2px 8px rgba(55,42,35,.035);
+}
+#chatRoom .chat-input-area {
+  background: rgba(255,255,255,.96);
+  border-top: 1px solid #eee8e4;
+}
+#chatRoom .chat-input-area textarea {
+  border: 1px solid #eae4e0;
+  border-radius: 16px;
+  background: #faf9f8;
+}
+
+/* 朋友圈：白色内容卡片与柔和分隔 */
+#momentsView .moments-scroll {
+  background: var(--once-page);
+}
+#momentsView .moments-feed {
+  padding: 12px;
+}
+#momentsView .moment-item {
+  margin-bottom: 12px;
+  padding: 15px;
+  border: 1px solid #eee8e4;
+  border-radius: 19px;
+  background: #fff;
+  box-shadow: var(--once-shadow);
+}
+#momentsView .moment-avatar {
+  border-radius: 12px;
+}
+#momentsView .moment-name,
+#momentsView .moment-comment-name {
+  color: #51464a;
+}
+#momentsView .moment-text {
+  color: #49413e;
+  line-height: 1.65;
+}
+#momentsView .moment-img {
+  border-radius: 13px;
+  overflow: hidden;
+}
+#momentsView .moment-tag {
+  border-radius: 8px;
+  background: #f2edf5;
+  color: #887894;
+}
+#momentsView .moment-comments-area {
+  border-radius: 12px;
+  background: #faf8f7;
+}
+
+/* 世界书、设置等页面的滚动区域和小组件编辑弹层 */
+.view:not(#desktop) .bot-scroll-list {
+  margin: 10px 12px;
+  padding: 5px 0;
+  border: 1px solid #eee8e4;
+  border-radius: 18px;
+  background: #fff;
+  overflow: hidden;
+}
+.view:not(#desktop) .bot-scroll-item {
+  padding: 14px 15px;
+  border-bottom: 1px solid #f2eeeb;
+}
+.view:not(#desktop) .bot-scroll-item:last-child {
+  border-bottom: 0;
+}
+#desktopWidgetEditor .widget-editor-panel,
+#desktopFolderOverlay .desktop-folder-panel {
+  border: 1px solid #eee8e4;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 12px 40px rgba(45,35,30,.16);
+}
+#desktopWidgetEditor .widget-editor-panel button,
+#desktopFolderOverlay .desktop-folder-panel button {
+  border-radius: 12px;
+}
+
+/* 所有滚动内容的滚动条隐藏，不影响滚动 */
+.view:not(#desktop) .form-container::-webkit-scrollbar,
+.view:not(#desktop) .tab-content::-webkit-scrollbar,
+#chatRoom .chat-history::-webkit-scrollbar {
+  display: none;
+}
+
+
+
+
+/* 全局美化 - 锁屏样式选择 */
+.lock-style-picker { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.lock-style-option { position:relative; min-width:0; padding:12px 9px 13px; border:1px solid #eee9e7; border-radius:16px; background:#fff; color:#454040; text-align:center; cursor:pointer; transition:border-color .2s,background .2s,box-shadow .2s; }
+.lock-style-option.active { border-color:#777; background:#fafafa; box-shadow:0 0 0 1px rgba(70,70,70,.08); }
+.lock-style-preview { width:100%; height:76px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; margin-bottom:10px; border-radius:11px; overflow:hidden; background:linear-gradient(155deg,#355d83,#172536); }
+.lock-style-preview i { width:42px; height:13px; border-radius:8px; background:rgba(225,245,255,.85); }
+.lock-style-preview b { width:68px; height:23px; border-radius:7px; background:rgba(225,245,255,.9); }
+.lock-style-preview em { width:72px; height:17px; border-radius:12px; background:rgba(255,255,255,.2); border:1px solid rgba(255,255,255,.25); }
+.glass-preview { background:linear-gradient(145deg,#607f9f,#233c56); }
+.glass-preview em { background:rgba(230,242,255,.24); border:1px solid rgba(255,255,255,.55); box-shadow:inset 0 1px 2px rgba(255,255,255,.5); backdrop-filter:blur(10px); }
+.lock-style-option-name { display:block; font-size:13px; font-weight:650; }
+.lock-style-option-desc { display:block; margin-top:4px; color:#aaa; font-size:10px; }
+.lock-style-check { display:none; position:absolute; top:8px; right:8px; width:17px; height:17px; border-radius:50%; background:#333; color:white; font-size:11px; line-height:17px; }
+.lock-style-option.active .lock-style-check { display:block; }
+@media(max-width:350px) { .lock-style-picker { grid-template-columns:1fr; } .lock-style-preview { height:64px; } }

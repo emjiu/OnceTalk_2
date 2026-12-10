@@ -1,0 +1,683 @@
+/* ============================================
+   OnceTalk · 微信风格朋友圈美化
+   黑白灰主题 · 直接追加到 style.css 最末尾
+============================================ */
+
+/* ===== 1. 朋友圈整体背景 ===== */
+
+#momentsView {
+  background: #f5f5f5 !important;
+}
+
+#momentsView .moments-scroll {
+  background: #f5f5f5 !important;
+  padding-bottom: 80px !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ===== 2. 顶部导航 ===== */
+
+#momentsView .moments-top-bar {
+  z-index: 100 !important;
+  transition: background .2s ease;
+}
+
+#momentsView .moments-top-bar .title {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* ===== 3. 朋友圈封面 ===== */
+
+#momentsView .moments-cover {
+  height: 350px !important;
+  background: #303030 !important;
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+#momentsView .moments-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 用户昵称和头像 */
+
+#momentsView .moments-user-info {
+  right: 18px !important;
+  bottom: -20px !important;
+  gap: 14px !important;
+  align-items: flex-end !important;
+  z-index: 5 !important;
+}
+
+#momentsView .moments-name {
+  color: #fff !important;
+  font-size: 18px !important;
+  font-weight: 650 !important;
+  margin-bottom: 26px !important;
+  text-shadow: 0 2px 6px rgba(0,0,0,.45);
+}
+
+#momentsView .moments-avatar {
+  width: 76px !important;
+  height: 76px !important;
+  border-radius: 12px !important;
+  border: 3px solid #fff !important;
+  background: #111 !important;
+  box-shadow: 0 3px 12px rgba(0,0,0,.16);
+  overflow: hidden;
+}
+
+/* ===== 4. 动态列表 ===== */
+
+/* 重点：增加顶部间距，防止第一条动态被大头像挡住 */
+
+#momentsView .moments-feed {
+  position: relative !important;
+  z-index: 1 !important;
+  padding: 76px 14px 25px !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* 每条朋友圈卡片 */
+
+#momentsView .moment-item {
+  display: flex !important;
+  gap: 12px !important;
+  padding: 17px 15px !important;
+  margin: 0 0 12px !important;
+  border: 1px solid #eaeaea !important;
+  border-radius: 16px !important;
+  background: #fff !important;
+  box-shadow: 0 3px 14px rgba(0,0,0,.035) !important;
+}
+
+/* 动态头像 */
+
+#momentsView .moment-avatar {
+  width: 44px !important;
+  height: 44px !important;
+  flex: 0 0 44px !important;
+  border-radius: 10px !important;
+  background: #222 !important;
+  color: #fff !important;
+  overflow: hidden;
+}
+
+/* 动态内容 */
+
+#momentsView .moment-body {
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+
+#momentsView .moment-name {
+  color: #333 !important;
+  font-size: 15px !important;
+  font-weight: 650 !important;
+  margin-bottom: 7px !important;
+}
+
+#momentsView .moment-text {
+  color: #222 !important;
+  font-size: 15px !important;
+  line-height: 1.7 !important;
+  margin-bottom: 10px !important;
+  overflow-wrap: anywhere;
+}
+
+/* 图片 */
+
+#momentsView .moment-img {
+  max-width: 80% !important;
+  max-height: 240px !important;
+  border-radius: 9px !important;
+  object-fit: cover !important;
+  margin-bottom: 10px !important;
+}
+
+/* 时间和操作区域 */
+
+#momentsView .moment-time-action {
+  margin-top: 10px !important;
+  min-height: 30px;
+}
+
+#momentsView .moment-time {
+  color: #999 !important;
+  font-size: 12px !important;
+}
+
+/* 更多按钮 */
+
+#momentsView .moment-interact-btn {
+  width: 38px !important;
+  height: 28px !important;
+  border-radius: 8px !important;
+  background: #f0f0f0 !important;
+}
+
+#momentsView .moment-interact-btn svg circle {
+  fill: #555 !important;
+}
+
+/* ===== 5. 评论和点赞 ===== */
+
+#momentsView .moment-comments-area {
+  background: #f4f4f4 !important;
+  border-radius: 9px !important;
+  padding: 10px 12px !important;
+  margin-top: 10px !important;
+}
+
+#momentsView .moment-likes,
+#momentsView .moment-comment-name {
+  color: #444 !important;
+}
+
+#momentsView .moment-comment-line {
+  color: #333 !important;
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+}
+
+#momentsView .moment-comment-line:active {
+  background: #e9e9e9 !important;
+}
+
+/* 更多操作菜单 */
+
+#momentsView .moment-menu {
+  background: #292929 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 5px 18px rgba(0,0,0,.18) !important;
+}
+
+/* ===== 6. 发布朋友圈页面 ===== */
+
+#postMomentView {
+  background: #f5f5f5 !important;
+}
+
+#postMomentView .nav-bar {
+  background: #fff !important;
+  border-bottom: 1px solid #eee !important;
+}
+
+#postMomentView .nav-bar .title {
+  color: #222 !important;
+  font-weight: 650 !important;
+}
+
+/* 发表按钮 */
+
+#postMomentView .nav-bar .action-btn {
+  width: 58px !important;
+  height: 34px !important;
+  margin-right: 12px !important;
+  border-radius: 9px !important;
+  background: #222 !important;
+  color: #fff !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+}
+
+/* 发布内容卡片 */
+
+#postMomentView .form-container {
+  margin: 14px !important;
+  padding: 18px !important;
+  border: 1px solid #e9e9e9 !important;
+  border-radius: 16px !important;
+  background: #fff !important;
+  box-shadow: 0 3px 14px rgba(0,0,0,.035);
+}
+
+/* 输入文字 */
+
+#postMomentView #momentTextInput {
+  width: 100% !important;
+  min-height: 132px !important;
+  padding: 0 !important;
+  border: none !important;
+  outline: none !important;
+  resize: none !important;
+  background: transparent !important;
+  color: #222 !important;
+  font-size: 16px !important;
+  line-height: 1.7 !important;
+}
+
+#postMomentView #momentTextInput::placeholder {
+  color: #aaa !important;
+}
+
+/* 图片选择框 */
+
+#postMomentView .moment-img-uploader {
+  width: 88px !important;
+  height: 88px !important;
+  margin-top: 12px !important;
+  border-radius: 11px !important;
+  background: #f1f1f1 !important;
+  color: #777 !important;
+  overflow: hidden;
+}
+
+#postMomentView #momentImgPreview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 所在位置、提醒谁看、不给谁看 */
+
+#postMomentView .moment-row {
+  min-height: 50px !important;
+  padding: 10px 2px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+#postMomentView .moment-row label {
+  color: #292929 !important;
+  font-size: 15px !important;
+  font-weight: 550 !important;
+}
+
+#postMomentView .moment-row input {
+  color: #777 !important;
+  font-size: 14px !important;
+  text-align: right;
+}
+
+#postMomentView .moment-row input::placeholder {
+  color: #aaa !important;
+}
+
+#postMomentView .form-container hr {
+  border-top-color: #ededed !important;
+}
+
+/* ===== 7. 联系人选择页面 ===== */
+
+#momentContactSelectView {
+  background: #f5f5f5 !important;
+}
+
+#momentContactSelectView .nav-bar {
+  background: #fff !important;
+  border-bottom: 1px solid #eee !important;
+}
+
+#momentContactSelectView .nav-bar .title {
+  color: #222 !important;
+  font-weight: 650 !important;
+}
+
+/* 联系人列表背景 */
+
+#momentContactSelectList {
+  background: #f5f5f5 !important;
+  padding: 12px 14px 25px !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 单个联系人 */
+
+#momentContactSelectList .list-item {
+  display: flex !important;
+  align-items: center !important;
+  min-height: 70px !important;
+  margin-bottom: 9px !important;
+  padding: 12px 15px !important;
+  border: 1px solid #eaeaea !important;
+  border-radius: 13px !important;
+  background: #fff !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,.025);
+  transition: .15s ease;
+}
+
+/* 联系人头像 */
+
+#momentContactSelectList .list-item .avatar {
+  width: 44px !important;
+  height: 44px !important;
+  flex: 0 0 44px !important;
+  margin-right: 12px !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  background: #222 !important;
+  color: #fff !important;
+}
+
+/* 联系人名字 */
+
+#momentContactSelectList .list-item .info {
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+
+#momentContactSelectList .list-item .info .name {
+  color: #292929 !important;
+  font-size: 15px !important;
+  font-weight: 550 !important;
+}
+
+/* 已选择的联系人 */
+
+#momentContactSelectList .list-item[style*="232"] {
+  background: #ededed !important;
+  border-color: #777 !important;
+}
+
+/* ===== 8. 手机屏幕适配 ===== */
+
+@media (max-width: 390px) {
+  #momentsView .moments-cover {
+    height: 330px !important;
+  }
+
+  #momentsView .moments-feed {
+    padding: 76px 11px 22px !important;
+  }
+
+  #momentsView .moment-item {
+    padding: 15px 12px !important;
+  }
+
+  #momentsView .moments-avatar {
+    width: 70px !important;
+    height: 70px !important;
+  }
+}
+
+/* ===== OnceTalk 个人主页与朋友圈控制台整合 ===== */
+#tabMe .me-profile-shortcuts{margin-top:12px;background:#fff;border-top:1px solid #eee;border-bottom:1px solid #eee}
+#tabMe .me-shortcut{height:56px;padding:0 20px;display:flex;align-items:center;gap:13px;border-bottom:1px solid #f1f1f1;color:#222;font-size:15px}
+#tabMe .me-shortcut:last-child{border-bottom:0}
+#tabMe .me-shortcut-icon{width:24px;text-align:center;color:#555;font-size:19px}
+#tabMe .me-shortcut-arrow{margin-left:auto;color:#bbb;font-size:23px}
+#myHomeView{background:#f5f5f5}
+#myHomeView .nav-bar{background:#fff;border-bottom:1px solid #eee}
+#myHomeView .nav-bar .title{color:#222;font-weight:600}
+#myHomeView .nav-bar .action-btn{color:#333;font-size:15px}
+.my-home-scroll{height:calc(100% - 50px);overflow-y:auto;padding:18px 14px 30px}
+.my-home-identity{display:flex;align-items:center;gap:16px;padding:22px 18px;background:#fff;border:1px solid #ececec;border-radius:16px}
+.my-home-avatar{width:72px;height:72px;flex:0 0 72px;border-radius:12px;background:#222;color:#fff;display:flex;align-items:center;justify-content:center;font-size:25px;overflow:hidden}
+.my-home-avatar img{width:100%;height:100%;object-fit:cover}
+.my-home-main{min-width:0;flex:1}
+.my-home-name{font-size:21px;font-weight:650;color:#222;margin-bottom:7px}
+.my-home-id{font-size:12px;color:#999;margin-bottom:8px}
+.my-home-signature{font-size:13px;color:#777;line-height:1.5;overflow-wrap:anywhere}
+.my-home-section{margin-top:13px;background:#fff;border:1px solid #ececec;border-radius:14px;overflow:hidden}
+.my-home-row{height:54px;padding:0 16px;display:flex;align-items:center;gap:12px;color:#292929;font-size:15px;border-bottom:1px solid #f0f0f0}
+.my-home-row:last-child{border-bottom:0}
+.my-home-row-icon{width:22px;text-align:center;color:#666;font-size:18px}
+.my-home-arrow{margin-left:auto;color:#bbb;font-size:23px}
+/* 朋友圈主页：不显示标题栏，保留封面原高度和头像尺寸 */
+#momentsView .moments-top-bar{background:transparent!important;border:0!important}
+#momentsView .moments-top-bar .title{display:none!important;opacity:0!important}
+#momentsView .moments-glass-btn{width:38px!important;height:38px!important;position:absolute!important;top:calc(env(safe-area-inset-top,0px) + 9px)!important;border-radius:50%!important;background:rgba(30,30,30,.28)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important;margin:0!important}
+#momentsView .moments-top-bar .back-btn{left:15px!important}
+#momentsView .moments-top-bar .action-btn{right:15px!important}
+#momentsView .moments-cover{height:350px!important}
+#momentsView .moments-user-info{position:absolute!important;right:18px!important;bottom:-20px!important;width:calc(100% - 36px);height:76px;display:block!important;pointer-events:none}
+#momentsView .moments-name{position:absolute!important;right:91px!important;bottom:43px!important;margin:0!important;font-size:18px!important;font-weight:650!important;text-align:right;white-space:nowrap}
+#momentsView .moments-avatar{position:absolute!important;right:0!important;bottom:0!important;width:76px!important;height:76px!important;border-radius:12px!important}
+#momentsView .moments-signature{position:absolute;right:0;top:82px;max-width:78%;text-align:right;color:#777;font-size:12px;line-height:1.45;text-shadow:none;overflow-wrap:anywhere}
+#momentsView .moments-feed{padding-top:76px!important}
+#postMomentView .moment-option-row label{display:flex;align-items:center;gap:9px}
+#postMomentView .moment-option-row label svg{width:19px;height:19px;fill:none;stroke:#777;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#postMomentView .moment-at-icon{width:19px;height:19px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#777;font-size:15px;font-weight:600}
+#momentsView .moment-location-tag{display:inline-flex;align-items:center;gap:4px}
+#momentsView .moment-location-tag svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* 朋友圈控制台 */
+#momentsConsoleView{background:#f5f5f5}
+#momentsConsoleView .nav-bar{background:#fff;border-bottom:1px solid #eee}
+#momentsConsoleView .nav-bar .title{color:#222;font-weight:650}
+#momentsConsoleView .nav-bar .action-btn{font-size:14px;color:#333}
+#momentsConsoleView .moments-console-form{padding:14px!important;background:transparent!important}
+.console-intro{font-size:12px;line-height:1.6;color:#888;padding:0 3px 12px}
+.console-card{background:#fff;border:1px solid #e9e9e9;border-radius:14px;padding:15px;margin-bottom:12px}
+.console-switch-card{display:flex;align-items:center;justify-content:space-between}
+.console-card-title{font-size:15px;font-weight:600;color:#262626}
+.console-card-sub{font-size:11px;color:#999;line-height:1.5;margin-top:5px}
+.console-switch{position:relative;width:46px;height:27px;flex:0 0 46px}
+.console-switch input{display:none}
+.console-switch span{position:absolute;inset:0;border-radius:20px;background:#d5d5d5;transition:.2s}
+.console-switch span:before{content:"";position:absolute;width:23px;height:23px;left:2px;top:2px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0002;transition:.2s}
+.console-switch input:checked+span{background:#333}
+.console-switch input:checked+span:before{transform:translateX(19px)}
+.permission-header{display:flex;align-items:center;justify-content:space-between;min-height:34px;cursor:pointer}
+.permission-chevron{width:27px;height:27px;border-radius:50%;background:#f2f2f2;display:flex;align-items:center;justify-content:center;color:#888;font-size:19px;transition:transform .2s}
+.permission-content{display:none;padding-top:12px}
+.permission-card.expanded .permission-content{display:block}
+.permission-card.expanded .permission-chevron{transform:rotate(180deg)}
+.permission-desc{font-size:11px;color:#aaa;margin-bottom:7px}
+.bot-scroll-list{max-height:210px;overflow:auto;border-top:1px solid #f1f1f1}
+.bot-scroll-item{display:flex;align-items:center;gap:10px;min-height:43px;padding:7px 3px;border-bottom:1px solid #f3f3f3;font-size:13px;color:#444}
+.bot-scroll-item input{accent-color:#333;width:17px;height:17px}
+.bot-scroll-item-name{flex:1}
+.console-setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.console-setting-row label{font-size:13px;color:#555}
+.console-setting-row input,.console-setting-row select{width:105px;height:36px;border:1px solid #e7e7e7;border-radius:9px;padding:0 9px;background:#fafafa;color:#333;font-size:13px}
+.console-setting-row select{flex:1;min-width:0}
+.console-action-btn,.console-secondary-btn{border:0;border-radius:9px;background:#292929;color:#fff;padding:0 15px;height:36px;font-size:13px;white-space:nowrap}
+.console-secondary-btn{width:100%;margin-top:12px;background:#ededed;color:#333}
+.console-stat-row{display:flex;align-items:center;justify-content:space-between}
+.console-stat-number{font-size:30px;font-weight:650;color:#222;margin-top:5px}
+.console-history{margin-top:8px;font-size:12px;color:#aaa}
+.console-history-item{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid #f1f1f1;color:#555}
+.console-history-item span:last-child{color:#aaa}
+.console-empty{font-size:12px;color:#aaa;padding:12px 0}
+
+
+/* =========================================================
+   Screenshot-matched layout · 个人主页 / 发布朋友圈 / 朋友圈
+   仅覆盖相关模块，保留原项目其余页面与模块拆分结构。
+========================================================= */
+
+/* 个人主页：对应用户确认的白色信息卡 + 三个快捷入口 + 我的内容列表 */
+#myHomeView { background:#f5f5f5 !important; }
+#myHomeView .my-home-nav { height:60px; background:#fff !important; border-bottom:1px solid #ededed !important; box-shadow:none !important; }
+#myHomeView .my-home-nav .title { color:#222 !important; font-size:17px; font-weight:650; }
+#myHomeView .my-home-nav .action-btn { color:#222 !important; font-size:15px; }
+#myHomeView .my-home-scroll {
+  height:calc(100% - 60px); overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:20px 16px 34px; background:#f5f5f5;
+}
+#myHomeView .my-home-identity {
+  display:block; padding:26px 22px 24px; margin:0 0 14px; background:#fff;
+  border:0; border-radius:25px; box-shadow:none;
+}
+#myHomeView .my-home-identity-top { display:flex; align-items:center; gap:18px; }
+#myHomeView .my-home-avatar {
+  width:88px; height:88px; flex:0 0 88px; border-radius:25px;
+  background:#dedee0; color:#777; font-size:31px; font-weight:400;
+}
+#myHomeView .my-home-avatar img { width:100%; height:100%; object-fit:cover; }
+#myHomeView .my-home-main { min-width:0; flex:1; }
+#myHomeView .my-home-name { color:#222; font-size:25px; font-weight:700; margin:0 0 10px; }
+#myHomeView .my-home-id { color:#999; font-size:13px; margin:0; white-space:nowrap; }
+#myHomeView .my-home-signature-wrap { margin-top:22px; padding-top:19px; border-top:1px solid #ededed; }
+#myHomeView .my-home-signature-label { color:#aaa; font-size:13px; margin-bottom:9px; }
+#myHomeView .my-home-signature { color:#777; font-size:15px; line-height:1.5; overflow-wrap:anywhere; }
+#myHomeView .my-home-shortcuts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:14px 0 16px; }
+#myHomeView .my-home-shortcut {
+  min-height:90px; padding:15px 5px 12px; border-radius:22px; background:#fff;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+  color:#555; font-size:13px; text-align:center; white-space:nowrap;
+}
+#myHomeView .my-home-shortcut:active { background:#f0f0f0; }
+#myHomeView .shortcut-symbol { height:25px; display:flex; align-items:center; justify-content:center; color:#666; font-size:22px; line-height:1; }
+#myHomeView .my-home-content-card {
+  margin:0 0 16px; padding:18px 19px 5px; background:#fff; border:0;
+  border-radius:23px; overflow:hidden; box-shadow:none;
+}
+#myHomeView .my-home-card-title { color:#999; font-size:14px; margin:0 0 8px; }
+#myHomeView .my-home-row {
+  height:62px; padding:0; display:flex; align-items:center; gap:14px;
+  color:#222; font-size:15px; border-bottom:1px solid #ededed; background:transparent;
+}
+#myHomeView .my-home-row:last-child { border-bottom:0; }
+#myHomeView .my-home-row-icon {
+  width:32px; height:32px; flex:0 0 32px; border-radius:11px;
+  display:flex; align-items:center; justify-content:center;
+  background:#f3f3f4; color:#666; font-size:20px;
+}
+#myHomeView .my-home-arrow { margin-left:auto; color:#c4c4c4; font-size:24px; font-weight:300; }
+#myHomeView .my-home-settings-card { margin-top:16px; }
+
+/* “我”标签不再展示第二套个人资料卡；入口直接进入唯一的个人主页 */
+#tabMe { display:none !important; }
+
+/* 朋友圈主页：封面、浮动玻璃按钮、昵称与头像按确认截图布局 */
+#momentsView { background:#fff !important; }
+#momentsView .moments-scroll { background:#fff !important; padding-bottom:70px !important; }
+#momentsView .moments-cover { height:320px !important; background:#888 !important; }
+#momentsView .moments-glass-btn {
+  width:42px !important; height:42px !important; top:calc(env(safe-area-inset-top,0px) + 10px) !important;
+  border:1px solid rgba(255,255,255,.38) !important; border-radius:50% !important;
+  background:rgba(255,255,255,.20) !important; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+}
+#momentsView .moments-user-info { right:22px !important; bottom:-34px !important; width:calc(100% - 44px) !important; height:80px !important; }
+#momentsView .moments-name { right:98px !important; bottom:43px !important; font-size:18px !important; font-weight:650 !important; }
+#momentsView .moments-avatar {
+  width:80px !important; height:80px !important; border-radius:12px !important;
+  border:3px solid #fff !important; background:#d7d7d7 !important; color:#555 !important;
+}
+#momentsView .moments-signature { top:91px !important; right:0 !important; max-width:82% !important; color:#777 !important; font-size:12px !important; }
+#momentsView .moments-feed {
+  padding:100px 19px 24px !important; display:block !important; background:#fff !important;
+}
+#momentsView .moment-item {
+  display:flex !important; gap:12px !important; margin:0 !important; padding:18px 0 20px !important;
+  border:0 !important; border-bottom:1px solid #ededed !important; border-radius:0 !important;
+  background:#fff !important; box-shadow:none !important;
+}
+#momentsView .moment-avatar { width:46px !important; height:46px !important; flex:0 0 46px !important; border-radius:10px !important; }
+#momentsView .moment-name { color:#5c719e !important; font-size:15px !important; font-weight:650 !important; margin-bottom:8px !important; }
+#momentsView .moment-text { color:#222 !important; font-size:15px !important; line-height:1.65 !important; }
+#momentsView .moment-time-action { margin-top:12px !important; }
+#momentsView .moment-comments-area { background:#f4f4f5 !important; border-radius:7px !important; padding:10px 11px !important; }
+
+/* 发布朋友圈：白底、左对齐输入区、方形图片入口、三条设置行 */
+#postMomentView { background:#fff !important; }
+#postMomentView > .nav-bar { height:60px; background:#fff !important; border-bottom:0 !important; box-shadow:none !important; }
+#postMomentView > .nav-bar .title { color:#222 !important; font-size:17px; font-weight:650; }
+#postMomentView > .nav-bar .back-btn { color:#333 !important; }
+#postMomentView > .nav-bar .action-btn {
+  width:67px !important; height:36px !important; margin-right:5px !important;
+  border-radius:9px !important; background:#333 !important; color:#fff !important;
+  font-size:15px !important; font-weight:500 !important;
+}
+#postMomentView .form-container {
+  margin:0 !important; padding:4px 21px 24px !important; background:#fff !important;
+  border:0 !important; border-radius:0 !important; box-shadow:none !important;
+}
+#postMomentView #momentTextInput {
+  display:block; min-height:155px !important; height:155px !important; padding:7px 0 !important;
+  border:0 !important; border-radius:0 !important; background:#fff !important;
+  color:#222 !important; font-size:16px !important; line-height:1.6 !important;
+}
+#postMomentView .moment-img-uploader {
+  width:90px !important; height:90px !important; margin:0 0 26px !important;
+  border:0 !important; border-radius:0 !important; background:#f1f1f1 !important;
+  color:#888 !important; display:flex; align-items:center; justify-content:center;
+}
+#postMomentView #momentImgPlus { font-size:36px !important; font-weight:300 !important; }
+#postMomentView #momentImgPreview { width:90px !important; height:90px !important; object-fit:cover !important; }
+#postMomentView .moment-row { min-height:60px !important; padding:0 2px !important; display:flex; align-items:center; justify-content:space-between; }
+#postMomentView .moment-option-row label { color:#333 !important; font-size:15px !important; font-weight:400 !important; }
+#postMomentView .moment-option-row label svg { width:20px !important; height:20px !important; color:#888 !important; }
+#postMomentView .moment-row input { max-width:58% !important; text-align:right !important; color:#aaa !important; font-size:13px !important; }
+#postMomentView .moment-row input::placeholder { color:#aaa !important; }
+#postMomentView .form-container hr { border-top:1px solid #ededed !important; margin:0 !important; }
+
+
+/* ===== OnceTalk 发布朋友圈交互细节修正 ===== */
+/* 删除与不可见图标统一颜色并紧挨排列 */
+#momentsView .moment-time-icons {
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:7px !important;
+  margin-left:9px !important;
+  vertical-align:middle !important;
+}
+#momentsView .moment-delete-icon,
+#momentsView .moment-block-icon {
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:17px !important;
+  height:17px !important;
+  color:#888 !important;
+  cursor:pointer;
+  line-height:1 !important;
+}
+#momentsView .moment-delete-icon svg,
+#momentsView .moment-block-icon svg {
+  stroke:#888 !important;
+  color:#888 !important;
+}
+
+/* 发布页使用普通文字，不显示胶囊型输入框 */
+#postMomentView .moment-option-row {
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+#postMomentView .moment-plain-value {
+  display:block !important;
+  flex:0 1 58% !important;
+  min-width:0 !important;
+  padding:0 !important;
+  margin:0 !important;
+  border:0 !important;
+  outline:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  color:#999 !important;
+  text-align:right !important;
+  font-size:16px !important;
+  line-height:1.4 !important;
+}
+#postMomentView .moment-select-row { cursor:pointer; }
+#postMomentView .moment-select-row .moment-plain-value {
+  pointer-events:none;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+#postMomentView #momentLocInput {
+  appearance:none !important;
+  -webkit-appearance:none !important;
+  min-height:32px !important;
+  font-size:16px !important;
+  caret-color:#222;
+}
+#postMomentView #momentLocInput:focus {
+  outline:none !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+
+/* iOS Safari：输入字号至少 16px，避免聚焦时自动放大页面 */
+#postMomentView input,
+#postMomentView textarea,
+#postMomentView select,
+#momentContactSelectView input,
+#momentCommentBar input,
+#momentCommentBar textarea {
+  font-size:16px !important;
+  -webkit-text-size-adjust:100%;
+  touch-action:manipulation;
+}

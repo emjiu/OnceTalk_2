@@ -1,0 +1,56 @@
+/* OnceTalk 表情包模块：黑白灰简洁风格 */
+#stickerView, #stickerGroupDetailView, #stickerAddView, #stickerEditView { background:#f6f6f6; }
+#stickerView .nav-bar, #stickerGroupDetailView .nav-bar, #stickerAddView .nav-bar, #stickerEditView .nav-bar { background:#fff; }
+.sticker-nav-add { width:34px; height:34px; border-radius:50%; background:#222; color:#fff; font-size:24px; font-weight:300; line-height:1; display:flex; align-items:center; justify-content:center; border:0; position:relative; z-index:60; }
+.sticker-nav-add:active { transform:scale(.96); background:#444; }
+.sticker-nav-spacer { width:34px; min-width:34px; }
+.sticker-scroll { flex:1; min-height:0; overflow-y:auto; padding:18px 18px 32px; -webkit-overflow-scrolling:touch; }
+.sticker-section-head { display:flex; align-items:center; justify-content:space-between; margin:5px 1px 13px; font-size:15px; font-weight:700; color:#222; }
+.sticker-section-head button { border:0; background:#e9e9e9; color:#333; border-radius:18px; padding:7px 11px; font-size:11px; font-weight:500; }
+.sticker-all-head { margin-top:25px; }
+.sticker-all-head span:last-child { font-size:11px; color:#999; font-weight:400; }
+.sticker-group-list { display:flex; flex-direction:column; gap:10px; }
+.sticker-group-card { display:flex; align-items:center; gap:12px; padding:13px; background:#fff; border:1px solid #ededed; border-radius:16px; min-height:76px; }
+.sticker-group-cover { width:50px; height:50px; border-radius:12px; background:#ededed; overflow:hidden; display:flex; align-items:center; justify-content:center; color:#555; font-size:23px; flex-shrink:0; }
+.sticker-group-cover img { width:100%; height:100%; object-fit:cover; }
+.sticker-group-info { flex:1; min-width:0; }
+.sticker-group-name { font-size:14px; color:#222; font-weight:650; }
+.sticker-group-meta { font-size:11px; color:#999; margin-top:5px; }
+.sticker-group-arrow { color:#aaa; font-size:21px; }
+.sticker-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.sticker-item-card { min-width:0; background:#fff; padding:7px; border:1px solid #ededed; border-radius:13px; overflow:hidden; }
+.sticker-item-card img { display:block; width:100%; aspect-ratio:1; object-fit:contain; background:#f0f0f0; border-radius:9px; }
+.sticker-item-name { margin-top:7px; font-size:11px; color:#555; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.sticker-empty { grid-column:1/-1; text-align:center; color:#aaa; font-size:12px; padding:32px 10px; }
+.sticker-permission-note { background:#ededed; color:#666; border-radius:12px; padding:12px; font-size:12px; line-height:1.6; margin-bottom:16px; }
+.sticker-form-scroll { padding-top:16px; }
+.sticker-form-card { background:#fff; border:1px solid #ededed; border-radius:16px; padding:15px; margin-bottom:13px; }
+.sticker-form-title { font-size:13px; font-weight:650; color:#222; margin-bottom:11px; }
+.sticker-photo-picker { min-height:112px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; border:1px dashed #c9c9c9; border-radius:13px; background:#fafafa; color:#666; font-size:12px; }
+.sticker-photo-plus { width:30px; height:30px; border-radius:50%; background:#222; color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:300; }
+.sticker-preview-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:11px; }
+.sticker-preview-row img { width:62px; height:62px; object-fit:contain; border-radius:9px; background:#eee; }
+.sticker-help { color:#999; font-size:11px; line-height:1.6; margin-top:8px; }
+.sticker-url-input { width:100%; min-height:104px; padding:11px; border:1px solid #e6e6e6; border-radius:10px; outline:none; resize:vertical; background:#fafafa; color:#222; font-size:13px; line-height:1.55; }
+.sticker-text-input, .sticker-select { display:block; width:100%; min-width:0; padding:11px 12px; border:1px solid #e6e6e6; border-radius:10px; background:#fafafa; color:#222; outline:none; font-size:13px; }
+.sticker-wide-primary, .sticker-wide-secondary { width:100%; border:0; border-radius:12px; padding:13px 14px; font-size:13px; font-weight:600; }
+.sticker-wide-primary { background:#222; color:#fff; }
+.sticker-wide-secondary { background:#ededed; color:#333; margin-top:9px; }
+.sticker-edit-item { background:#fff; border:1px solid #ededed; border-radius:15px; padding:12px; margin-bottom:12px; }
+.sticker-edit-image { display:block; width:100%; height:170px; object-fit:contain; background:#f0f0f0; border-radius:10px; margin-bottom:12px; }
+.sticker-edit-row { display:flex; align-items:center; gap:8px; }
+.sticker-edit-row input { flex:1; min-width:0; }
+.sticker-edit-remove { border:0; border-radius:9px; padding:11px; background:#eee; color:#555; font-size:12px; }
+.sticker-modal-backdrop { display:none; position:absolute; inset:0; z-index:300; background:rgba(0,0,0,.42); align-items:flex-end; justify-content:center; }
+.sticker-modal-backdrop.show { display:flex; }
+.sticker-modal { width:100%; max-width:520px; max-height:86%; overflow-y:auto; padding:21px 18px 30px; border-radius:22px 22px 0 0; background:#f7f7f7; }
+.sticker-modal-title { font-size:17px; font-weight:700; margin:0 0 16px 2px; }
+.sticker-contact-choices { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.sticker-contact-chip { border:0; border-radius:20px; padding:9px 12px; background:#ededed; color:#555; font-size:12px; }
+.sticker-contact-chip.selected { background:#222; color:#fff; }
+.sticker-modal-actions { display:flex; gap:9px; margin-top:15px; }
+.sticker-modal-actions > * { flex:1; margin:0; }
+.sticker-delete-group { width:100%; border:0; background:#eee; color:#777; border-radius:11px; padding:12px; margin-top:10px; font-size:12px; }
+/* 聊天中的表情包消息 */
+#chatRoom .message .bubble.sticker-bubble { padding:3px; background:transparent !important; border:0 !important; box-shadow:none !important; }
+#chatRoom .sticker-message-image { display:block; width:auto; max-width:150px; max-height:150px; object-fit:contain; border-radius:8px; }
