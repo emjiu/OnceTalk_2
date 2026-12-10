@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>OnceTalk</title>
+
+<!-- 苹果桌面图标与全屏 -->
+<link rel="apple-touch-icon" href="https://i.postimg.cc/1RC1Kd6V/27EA20DE-456C-4802-8F73-EA5533174E8E.png">
+<meta name="apple-mobile-web-app-title" content="OnceTalk">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<!-- 通用PWA清单 -->
+<link rel="manifest" href="./manifest.json">
+
+<!-- 全局样式按功能拆分，顺序保持原有层叠关系 -->
+<link rel="stylesheet" href="css/base-navigation.css">
+<link rel="stylesheet" href="css/desktop-widgets.css">
+<link rel="stylesheet" href="css/app-pages.css">
+<link rel="stylesheet" href="css/global-polish.css">
+<link rel="stylesheet" href="css/moments.css">
+<link rel="stylesheet" href="css/stickers.css">
+</head>
+<body style="background-color: #000;">
+
+
+<div id="bootBlackScreen">
+  <div class="once-splash-content">
+
+    <div class="once-mark">
+      <div class="once-mark-inner"></div>
+    </div>
+
+    <div class="once-brand">OnceTalk</div>
+
+    <div class="once-tagline">
+      A LITTLE WORLD OF YOUR OWN
+    </div>
+
+    <div class="once-loading">
+      <div class="once-loading-bar"></div>
+    </div>
+
+    <div class="once-welcome">WELCOME</div>
+
+  </div>
+</div>
+
+
+<div id="app" style="opacity: 0; transition: opacity 0.25s ease-out;">
+  
+  <div id="ncTrigger" class="nc-trigger"></div>
+
+  <div id="lockScreen" class="lock-screen-overlay">
+    <div id="lockBg" class="lock-bg"></div> 
+    <div id="lockMain" class="lock-content-main">
+      <div class="lock-top">
+        <div id="lockIcon">
+          <svg width="22" height="30" viewBox="0 0 24 32" fill="white">
+            <path d="M17 12V8C17 5.24 14.76 3 12 3S7 5.24 7 8v4H6C4.9 12 4 12.9 4 14v13C4 28.1 4.9 29 6 29h12c1.1 0 2-.9 2-2V14C20 12.9 19.1 12 18 12h-1ZM9 12V8C9 6.34 10.34 5 12 5S15 6.34 15 8v4H9Z"/>
+          </svg>
+        </div>
+        <div class="lock-time" id="lsTime">00:00</div>
+        <div class="lock-date" id="lsDate">1月1日 星期一</div>
+        <div id="notificationList" class="notification-list"></div>
+      </div>
+      <div class="lock-bottom-hint" id="lockHintBtn">
+        <div class="swipe-text" id="swipeText">向上滑动以解锁</div>
+        <div class="swipe-bar"></div>
+      </div>
+    </div>
+    <div id="lockPasscode" class="lock-content-passcode">
+      <div class="passcode-title" id="lsPasscodeTitle">输入密码 (初始:0000)</div>
+      <div class="passcode-dots" id="lsDots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+      <div class="keypad">
+        <div class="key" onclick="inputPasscode('1')">1</div><div class="key" onclick="inputPasscode('2')">2</div><div class="key" onclick="inputPasscode('3')">3</div>
+        <div class="key" onclick="inputPasscode('4')">4</div><div class="key" onclick="inputPasscode('5')">5</div><div class="key" onclick="inputPasscode('6')">6</div>
+        <div class="key" onclick="inputPasscode('7')">7</div><div class="key" onclick="inputPasscode('8')">8</div><div class="key" onclick="inputPasscode('9')">9</div>
+        <div class="key cancel" onclick="cancelPasscode()">取消</div><div class="key" onclick="inputPasscode('0')">0</div><div class="key delete" onclick="deletePasscode()">删除</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="desktop" class="view active">
+    <div class="app-icon" onclick="openView('wechatView')"><div class="icon bg-wechat" id="desk-icon-wechat"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div><div class="label">聊天</div></div>
+    <div class="app-icon" onclick="openView('worldBookMainView')"><div class="icon bg-worldbook" id="desk-icon-worldbook"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div><div class="label">设定</div></div>
+    <div class="app-icon" onclick="openView('themeView')"><div class="icon bg-theme" id="desk-icon-theme"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="white"/><circle cx="17.5" cy="10.5" r=".5" fill="white"/><circle cx="8.5" cy="7.5" r=".5" fill="white"/><circle cx="6.5" cy="12.5" r=".5" fill="white"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></div><div class="label">美化</div></div>
+    <div class="app-icon" onclick="openView('settingsView')"><div class="icon bg-settings" id="desk-icon-settings"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg></div><div class="label">设置</div></div>
+    <!-- 桌面小组件区域 -->
+<div id="desktopWidgetLayer"></div>
+
+<!-- 桌面编辑工具栏 -->
+<div id="desktopEditTools">
+  <button onclick="openDesktopWidgetGallery()">＋ 添加小组件</button>
+  <button onclick="exitDesktopEdit()">完成</button>
+</div>
+  </div>
+
+  <div id="themeView" class="view">
+    <div class="nav-bar"><div class="back-btn" onclick="openView('desktop')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></div><div class="title">系统美化</div><div style="opacity: 0; width: 40px;"></div></div>
+    <div class="form-container">
+      <div class="theme-entry-card" onclick="openView('globalThemeDetailView')">
+        <div class="theme-entry-left">
+          <div class="theme-entry-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+          <div class="theme-entry-text"><div class="theme-entry-title">全局美化</div><div class="theme-entry-desc">锁屏、桌面壁纸、字体及图标设置</div></div>
+        </div>
+        <svg class="theme-entry-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </div>
+    </div>
+  </div>
+
+  
+<div id="globalThemeDetailView" class="view">
+  <div class="nav-bar">
+    <div class="back-btn" onclick="openView('themeView')">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6"/>
+      </svg>
+    </div>
+    <div class="title">全局美化</div>
+    <div style="width:40px;"></div>
+  </div>
+
+  <div class="form-container" style="
+    overflow-y:auto;
+    padding:18px 16px 40px;
+    background:#faf9f8;
+  ">
+
+    <!-- 页面介绍 -->
+    <div style="margin:4px 4px 20px;">
+      <div style="font-size:23px;font-weight:700;color:#393535;">
+        装饰你的 OnceTalk
+      </div>
+      <div style="font-size:12px;color:#aaa;margin-top:6px;">
+        让每一个细节，都成为喜欢的样子
+      </div>
+    </div>
+
+
+    <!-- =========================
+         锁屏样式
+    ========================== -->
+
+    <div class="global-lock-style-card" style="
+      background:white;
+      border-radius:22px;
+      padding:18px;
+      margin-bottom:15px;
+      box-shadow:0 3px 15px rgba(0,0,0,.035);
+    ">
+      <div style="font-size:16px;font-weight:650;color:#454040;">锁屏样式</div>
+      <div style="font-size:12px;color:#aaa;margin:5px 0 15px;">选择你喜欢的锁屏显示效果</div>
+      <div class="lock-style-picker" role="group" aria-label="锁屏样式选择">
+        <button type="button" class="lock-style-option" id="lockStyleClassic" onclick="updateLockScreenStyle('classic')">
+          <span class="lock-style-preview classic-preview"><i></i><b></b><em></em></span>
+          <span class="lock-style-option-name">原版 iOS</span>
+          <span class="lock-style-option-desc">经典简洁样式</span>
+          <span class="lock-style-check">✓</span>
+        </button>
+        <button type="button" class="lock-style-option" id="lockStyleGlass" onclick="updateLockScreenStyle('glass')">
+          <span class="lock-style-preview glass-preview"><i></i><b></b><em></em></span>
+          <span class="lock-style-option-name">iOS 26 毛玻璃</span>
+          <span class="lock-style-option-desc">半透明 Liquid Glass</span>
+          <span class="lock-style-check">✓</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- =========================
+         全局颜色
+    ========================== -->
+
+    <div style="
+      background:white;
+      border-radius:22px;
+      padding:18px;
+      margin-bottom:15px;
+      box-shadow:0 3px 15px rgba(0,0,0,.035);
+    ">
+
+      <div style="font-size:16px;font-weight:650;color:#454040;">
+        全局颜色
+      </div>
+      <div style="font-size:12px;color:#aaa;margin:5px 0 17px;">
+        自定义桌面与锁屏的颜色
+      </div>
+
+      <!-- 锁屏时钟 -->
+      <div style="
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:12px;
+        padding:13px 0;
+        border-bottom:1px solid #f3f0ef;
+      ">
+        <div>
+          <div style="font-size:14px;color:#444;font-weight:600;">
+            锁屏时钟颜色
+          </div>
+          <div style="font-size:11px;color:#aaa;margin-top:4px;">
+            更改锁屏时间显示颜色
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:10px;">
+          <input
+            type="color"
+            id="lockClockColorPicker"
+            value="#FFFFFF"
+            onchange="updateLockClockColor(this.value)"
+            style="
+              width:42px;
+              height:38px;
+              border:0;
+              padding:3px;
+              background:#f7f5f4;
+              border-radius:12px;
+              cursor:pointer;
+            "
+          >
+        </div>
+      </div>
+
+      <!-- 桌面图标颜色 -->
+      <div style="
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:12px;
+        padding:15px 0 5px;
+      ">
+        <div>
+          <div style="font-size:14px;color:#444;font-weight:600;">
+            桌面图标颜色
+          </div>
+          <div style="font-size:11px;color:#aaa;margin-top:4px;">
+            App 名称颜色将自动跟随
+          </div>
+        </div>
+
+        <input
+          type="color"
+          id="desktopIconColorPicker"
+          value="#FFFFFF"
+          onchange="updateDesktopIconColor(this.value)"
+          style="
+            width:42px;
+            height:38px;
+            border:0;
+            padding:3px;
+            background:#f7f5f4;
+            border-radius:12px;
+            cursor:pointer;
+          "
+        >
+      </div>
+
+    </div>
+
+
+    <!-- =========================
+         桌面显示
+    ========================== -->
+
+    <div style="
+      background:white;
+      border-radius:22px;
+      padding:18px;
+      margin-bottom:15px;
+      box-shadow:0 3px 15px rgba(0,0,0,.035);
+    ">
+
+      <div style="font-size:16px;font-weight:650;color:#454040;">
+        桌面显示
+      </div>
+      <div style="font-size:12px;color:#aaa;margin:5px 0 15px;">
+        自由决定桌面图标的显示方式
+      </div>
+
+      <div style="
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        gap:12px;
+      ">
+        <div>
+          <div style="font-size:14px;color:#444;font-weight:600;">
+            显示 App 名称
+          </div>
+          <div style="font-size:11px;color:#aaa;margin-top:4px;">
+            关闭后桌面只显示应用图标
+          </div>
+        </div>
+
+        <label style="
+          position:relative;
+          width:48px;
+          height:28px;
+          flex-shrink:0;
+          display:inline-block;
+        ">
+          <input
+            type="checkbox"
+            id="appNameToggle"
+            checked
+            onchange="updateAppNameVisibility(this.checked)"
+            style="
+              opacity:0;
+              width:0;
+              height:0;
+            "
+          >
+          <span style="
+            position:absolute;
+            inset:0;
+            border-radius:30px;
+            background:#dedbd9;
+            transition:.25s;
+            cursor:pointer;
+          "></span>
+          <span style="
+            position:absolute;
+            width:22px;
+            height:22px;
+            left:3px;
+            top:3px;
+            border-radius:50%;
+            background:white;
+            box-shadow:0 1px 4px rgba(0,0,0,.15);
+            transition:.25s;
+            pointer-events:none;
+          "></span>
+        </label>
+      </div>
+
+
+
+    </div>
+
+
+    <!-- =========================
+         锁屏壁纸
+    ========================== -->
+
+    <div style="
+      background:white;
+      border-radius:22px;
+      padding:18px;
+      margin-bottom:15px;
+      box-shadow:0 3px 15px rgba(0,0,0,.035);
+    ">
+      <div style="font-size:16px;font-weight:650;color:#454040;">
+        锁屏壁纸
+      </div>
+      <div style="font-size:12px;color:#aaa;margin:5px 0 14px;">
+        选择一张喜欢的图片作为锁屏背景
+      </div>
+
+      <div
+        class="avatar-uploader"
+        style="
+          width:100%;
+          height:175px;
+          border-radius:17px;
+          overflow:hidden;
+          background:#f7f3f2;
+          border:1px dashed #e8dfe0;
+        "
+        onclick="document.getElementById('lockWpInput').click()"
+      >
+        <img id="lockWpPreview" src="" style="display:none;">
+        <span id="lockWpPlaceholder" style="color:#aaa;">
+          ＋ 点击选择锁屏壁纸
+        </span>
+      </div>
+
+      <input
+        type="file"
+        id="lockWpInput"
+        accept="image/*"
+        style="display:none;"
+        onchange="uploadLockWallpaper(event)"
+      >
+
+      <button
+        class="delete-btn"
+        style="width:100%;margin:12px 0 0;padding:11px;border-radius:13px;"
+        onclick="resetLockWallpaper()"
+      >
+        恢复默认锁屏
+      </button>
+    </div>
+
+
+    <!-- =========================
+         桌面壁纸
+    ========================== -->
+
+    <div style="
+      background:white;
+      border-radius:22px;
+      padding:18px;
+      margin-bottom:15px;
+      box-shadow:0 3px 15px rgba(0,0,0,.035);
+    ">
+      <div style="font-size:16px;font-weight:650;color:#454040;">
+        桌面壁纸
+      </div>
+      <div style="font-size:12px;color:#aaa;margin:5px 0 14px;">
+        为你的桌面换一张新背景
+      </div>
+
+      <div
+        class="avatar-uploader"
+        style="
+          width:100%;
+          height:175px;
+          border-radius:17px;
+          overflow:hidden;
+          background:#f7f3f2;
+          border:1px dashed #e8dfe0;
+        "
+        onclick="document.getElementById('wallpaperInput').click()"
+      >
+        <img id="wallpaperPreview" src="" style="display:none;">
+        <span id="wallpaperPlaceholder" style="color:#aaa;">
+          ＋ 点击选择桌面壁纸
+        </span>
+      </div>
+
+      <input
+        type="file"
+        id="wallpaperInput"
+        accept="image/*"
+        style="display:none;"
+        onchange="uploadThemeWallpaper(event)"
+      >
+
+      <button
+        class="delete-btn"
+        style="width:100%;margin:12px 0 0;padding:11px;border-radius:13px;"
+        onclick="resetThemeWallpaper()"
+      >
+        恢复默认桌面
+      </button>
+    </div>
+
+
+    <!-- =========================
+         全局字体
+    ========================== -->
+
+    <div style="
+      background:white;
+      border-radius:22px;
+      padding:18px;
+      margin-bottom:15px;
+      box-shadow:0 3px 15px rgba(0,0,0,.035);
+    ">
+      <div style="font-size:16px;font-weight:650;color:#454040;">
+        全局字体
+      </div>
+
+      <div
+        id="currentFontName"
+        style="font-size:12px;color:#aaa;margin:10px 0 13px;"
+      >
+        当前字体：默认系统字体
+      </div>
+
+      <input
+        type="file"
+        id="fontInput"
+        accept=".ttf,.otf,.woff,.woff2"
+        onchange="uploadThemeFont(event)"
+        style="width:100%;font-size:13px;color:#888;"
+      >
+
+      <div style="font-size:11px;color:#bbb;margin-top:9px;">
+        支持 TTF、OTF、WOFF、WOFF2 格式
+      </div>
+
+      <button
+        class="delete-btn"
+        style="width:100%;margin:13px 0 0;padding:11px;border-radius:13px;"
+        onclick="resetThemeFont()"
+      >
+        恢复默认字体
+      </button>
+    </div>
+
+
+    <!-- =========================
+         自定义应用图标
+    ========================== -->
+
+    <div style="
+      background:white;
+      border-radius:22px;
+      padding:18px;
+      margin-bottom:15px;
+      box-shadow:0 3px 15px rgba(0,0,0,.035);
+    ">
+      <div style="font-size:16px;font-weight:650;color:#454040;">
+        自定义应用图标
+      </div>
+      <div style="font-size:12px;color:#aaa;margin:5px 0 17px;">
+        点击图标即可替换为自己的图片
+      </div>
+
+      <div class="icon-list-grid">
+
+        <div class="icon-edit-item" onclick="document.getElementById('iconInputWechat').click()">
+          <div class="icon-preview bg-wechat" id="edit-icon-wechat">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+          </div>
+          <span>聊天</span>
+          <input type="file" id="iconInputWechat" accept="image/*" style="display:none;" onchange="uploadThemeIcon('wechat', event)">
+        </div>
+
+        <div class="icon-edit-item" onclick="document.getElementById('iconInputWorldbook').click()">
+          <div class="icon-preview bg-worldbook" id="edit-icon-worldbook">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+            </svg>
+          </div>
+          <span>设定</span>
+          <input type="file" id="iconInputWorldbook" accept="image/*" style="display:none;" onchange="uploadThemeIcon('worldbook', event)">
+        </div>
+
+        <div class="icon-edit-item" onclick="document.getElementById('iconInputTheme').click()">
+          <div class="icon-preview bg-theme" id="edit-icon-theme">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="13.5" cy="6.5" r=".5" fill="white"/>
+              <circle cx="17.5" cy="10.5" r=".5" fill="white"/>
+              <circle cx="8.5" cy="7.5" r=".5" fill="white"/>
+              <circle cx="6.5" cy="12.5" r=".5" fill="white"/>
+              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+            </svg>
+          </div>
+          <span>美化</span>
+          <input type="file" id="iconInputTheme" accept="image/*" style="display:none;" onchange="uploadThemeIcon('theme', event)">
+        </div>
+
+        <div class="icon-edit-item" onclick="document.getElementById('iconInputSettings').click()">
+          <div class="icon-preview bg-settings" id="edit-icon-settings">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </div>
+          <span>设置</span>
+          <input type="file" id="iconInputSettings" accept="image/*" style="display:none;" onchange="uploadThemeIcon('settings', event)">
+        </div>
+
+      </div>
+
+      <button
+        class="delete-btn"
+        style="width:100%;margin:17px 0 0;padding:11px;border-radius:13px;"
+        onclick="resetThemeIcons()"
+      >
+        恢复全部默认图标
+      </button>
+    </div>
+
+
+    <!-- =========================
+         恢复设置
+    ========================== -->
+
+    <div style="
+      background:white;
+      border-radius:22px;
+      padding:17px;
+      margin-bottom:20px;
+      box-shadow:0 3px 15px rgba(0,0,0,.035);
+    ">
+      <div style="font-size:14px;font-weight:600;color:#555;">
+        全局美化
+      </div>
+      <div style="font-size:11px;color:#aaa;margin-top:5px;">
+        恢复时钟、图标颜色和桌面名称显示设置
+      </div>
+      <button
+        class="delete-btn"
+        style="width:100%;margin:13px 0 0;padding:11px;border-radius:13px;"
+        onclick="resetGlobalAppearance()"
+      >
+        恢复默认美化设置
+      </button>
+    </div>
+
+  </div>
+</div>
+
+
+    <div id="wechatView" class="view">
+    <div class="nav-bar">
+      <div class="back-btn" onclick="openView('desktop')">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </div>
+      <div class="title" id="wechatTitle">微信</div>
+      
+      <!-- 右上角功能按钮区域：根据当前 Tab 动态控制显示与隐藏 -->
+      <div class="action-btn" id="wechatChatActionBtn" onclick="openSelectContactView()" title="选择对话">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+      </div>
+      <div class="action-btn" id="wechatContactActionBtn" onclick="openContactForm()" style="display: none;" title="添加新角色">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+      </div>
+    </div>
+    
+    <!-- Tab 1: 消息/聊天列表 -->
+    <div id="tabChats" class="tab-content">
+      <div id="chatListContainer"></div>
+    </div>
+
+    <!-- Tab 2: 通讯录列表 -->
+    <div id="tabContacts" class="tab-content" style="display: none;">
+      <div id="contactListContainer"></div>
+    </div>
+    
+    <!-- Tab 3: 发现/朋友圈 -->
+    <div id="tabMoments" class="tab-content" style="display: none;">
+      <div class="discover-list">
+        <div class="discover-item" onclick="openView('momentsView')">
+          <div style="display:flex; align-items:center; gap:15px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="none"><circle cx="12" cy="12" r="10" fill="#07c160"/><circle cx="12" cy="12" r="3" fill="#fff"/></svg>
+            <span style="font-size:16px; color:#000;">朋友圈</span>
+          </div>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Tab 4: 个人中心/我 -->
+    <div id="tabMe" class="tab-content" style="display: none;">
+      <div class="me-profile-card" onclick="openMyHomeView()">
+        <div class="me-avatar" id="meAvatarDisplay">我</div>
+        <div class="me-info">
+          <div class="me-name" id="meNameDisplay">我</div>
+          <div class="me-wechat-id" id="meIdDisplay">微信号: 未设置</div>
+          <div class="me-signature" id="meSigDisplay">个性签名...</div>
+        </div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </div>
+      
+      <div class="me-profile-shortcuts">
+        <div class="me-shortcut" onclick="openStickerView()"><span class="me-shortcut-icon">▧</span><span>表情包</span><span class="me-shortcut-arrow">›</span></div>
+        <div class="me-shortcut" onclick="openMomentsConsoleView()"><span class="me-shortcut-icon">⚙</span><span>朋友圈控制台</span><span class="me-shortcut-arrow">›</span></div>
+      </div>
+    </div>
+
+    <!-- 底部 Tab 切换栏 -->
+    <div class="tab-bar">
+      <div class="tab-item active" onclick="switchTab('chats')">
+        <div class="tab-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+        <div>消息</div>
+      </div>
+      <div class="tab-item" onclick="switchTab('contacts')">
+        <div class="tab-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div>通讯录</div>
+      </div>
+      <div class="tab-item" onclick="switchTab('moments')">
+        <div class="tab-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <div>发现</div>
+      </div>
+      <div class="tab-item" onclick="switchTab('me')">
+        <div class="tab-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <div>我</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="myHomeView" class="view">
+    <div class="nav-bar my-home-nav">
+      <div class="back-btn" onclick="openView('wechatView');switchTab('chats')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></div>
+      <div class="title">个人主页</div>
+      <div class="action-btn" onclick="openEditProfileView()">编辑</div>
+    </div>
+    <div class="my-home-scroll">
+      <section class="my-home-identity">
+        <div class="my-home-identity-top">
+          <div class="my-home-avatar" id="myHomeAvatar">我</div>
+          <div class="my-home-main">
+            <div class="my-home-name" id="myHomeName">我</div>
+            <div class="my-home-id" id="myHomeId">OnceTalk ID：未设置</div>
+          </div>
+        </div>
+        <div class="my-home-signature-wrap">
+          <div class="my-home-signature-label">个性签名</div>
+          <div class="my-home-signature" id="myHomeSignature">保持热爱，保持自由。</div>
+        </div>
+      </section>
+      <div class="my-home-shortcuts">
+        <div class="my-home-shortcut" onclick="openMomentsConsoleView()"><span class="shortcut-symbol">▦</span><span>朋友圈控制台</span></div>
+        <div class="my-home-shortcut" onclick="showMyHomeNotice('个人状态')"><span class="shortcut-symbol">◷</span><span>个人状态</span></div>
+        <div class="my-home-shortcut" onclick="openEditProfileView()"><span class="shortcut-symbol">•••</span><span>更多资料</span></div>
+      </div>
+      <section class="my-home-content-card">
+        <div class="my-home-card-title">我的内容</div>
+        <div class="my-home-row" onclick="openStickerView()"><span class="my-home-row-icon">▧</span><span>表情包</span><span class="my-home-arrow">›</span></div>
+        <div class="my-home-row" onclick="showMyHomeNotice('相册')"><span class="my-home-row-icon">▤</span><span>相册</span><span class="my-home-arrow">›</span></div>
+        <div class="my-home-row" onclick="showMyHomeNotice('收藏')"><span class="my-home-row-icon">☆</span><span>收藏</span><span class="my-home-arrow">›</span></div>
+        <div class="my-home-row" onclick="showMyHomeNotice('赞和评论')"><span class="my-home-row-icon">♡</span><span>赞和评论</span><span class="my-home-arrow">›</span></div>
+      </section>
+      <section class="my-home-content-card my-home-settings-card">
+        <div class="my-home-card-title">个人设置</div>
+        <div class="my-home-row" onclick="openEditProfileView()"><span class="my-home-row-icon">◎</span><span>个人资料</span><span class="my-home-arrow">›</span></div>
+      </section>
+    </div>
+  </div>
+
+  <div id="editProfileView" class="view">
+    <div class="nav-bar">
+      <div class="back-btn" onclick="openView('myHomeView')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></div>
+      <div class="title">个人信息</div>
+      <div class="action-btn" onclick="saveMyProfile()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+    </div>
+    <div class="form-container">
+      <div class="form-group" style="display: flex; flex-direction: column; align-items: center;"><div class="avatar-uploader" onclick="document.getElementById('myAvatarInput').click()"><img id="myAvatarPreview" src="" style="display: none;"><span id="myAvatarPlaceholder">更换头像</span></div><input type="file" id="myAvatarInput" accept="image/*" style="display:none;" onchange="handleMyAvatarUpload(event)"></div>
+      <div class="form-group"><label>昵称</label><input type="text" id="myNameInput" placeholder="你的微信昵称"></div>
+      <div class="form-group"><label>微信号</label><input type="text" id="myIdInput" placeholder="你的微信号"></div>
+      <div class="form-group"><label>个性签名</label><textarea id="mySigInput" placeholder="写点什么..."></textarea></div>
+    </div>
+  </div>
+
+  <div id="selectContactView" class="view"><div class="nav-bar"><div class="back-btn" onclick="openView('wechatView')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></div><div class="title">选择对话</div><div style="opacity: 0; width: 40px;"></div></div><div class="tab-content" id="selectContactListContainer"></div></div>
+  
+  <div id="contactFormView" class="view">
+    <div class="nav-bar">
+      <div class="back-btn" onclick="openView('wechatView')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></div>
+      <div class="title" id="contactFormTitle">添加新角色</div>
+      <div class="action-btn" onclick="saveContact()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+    </div>
+    <div class="form-container"><div class="form-group" style="display: flex; flex-direction: column; align-items: center;"><div class="avatar-uploader" onclick="document.getElementById('avatarInput').click()"><img id="avatarPreview" src="" style="display: none;"><span id="avatarPlaceholder">相册选头像</span></div><input type="file" id="avatarInput" accept="image/*" style="display:none;" onchange="handleAvatarUpload(event)"></div><div class="form-group"><label>角色名字</label><input type="text" id="formContactName" placeholder="例如：猫娘、诸葛亮"></div><div class="form-group"><label>角色设定 / System Prompt</label><textarea id="formContactPersona" placeholder="设定角色的说话风格、性格、背景。"></textarea></div><div class="form-group"><label>自定义开场白 (选填)</label><textarea id="formContactGreeting" placeholder="例如：主人，您回来啦！"></textarea></div><button class="chat-btn" onclick="goToChatFromForm()" id="goChatBtn" style="display: none;">发消息</button><button class="delete-btn" onclick="deleteContact()" id="deleteContactBtn" style="display: none;">删除</button></div>
+  </div>
+  
+  <!-- 我的表情包：从个人主页进入，朋友圈仍保留在发现页 -->
+  <div id="stickerView" class="view">
+    <div class="nav-bar">
+      <div class="back-btn" onclick="closeStickerHomeView()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></div>
+      <div class="title">我的表情包</div>
+      <button class="sticker-nav-add" onclick="openStickerAddView()" aria-label="添加表情包">＋</button>
+    </div>
+    <div class="sticker-scroll">
+      <div class="sticker-section-head"><span>我的分组</span><button onclick="openStickerGroupModal()">＋ 新建分组</button></div>
+      <div id="stickerGroupList" class="sticker-group-list"></div>
+      <div class="sticker-section-head sticker-all-head"><span>全部表情包</span><span id="stickerTotalCount">0 个</span></div>
+      <div id="stickerAllGrid" class="sticker-grid"></div>
+    </div>
+  </div>
+
+  <div id="stickerGroupDetailView" class="view">
+    <div class="nav-bar">
+      <div class="back-btn" onclick="openStickerView()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></div>
+      <div class="title" id="stickerGroupDetailTitle">表情包分组</div>
+      <button class="sticker-nav-add" onclick="openStickerAddView(currentStickerGroupId)" aria-label="添加表情包">＋</button>
+    </div>
+    <div class="sticker-scroll">
+      <div class="sticker-permission-note" id="stickerGroupPermission"></div>
+      <div id="stickerGroupDetailGrid" class="sticker-grid"></div>
+      <button class="sticker-wide-secondary" onclick="openStickerGroupModal(currentStickerGroupId)">编辑分组设置</button>
+    </div>
+  </div>
+
+  <div id="stickerAddView" class="view">
+    <div class="nav-bar">
+      <div class="back-btn" onclick="closeStickerAddView()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></div>
+      <div class="title">添加表情包</div>
+      <div class="sticker-nav-spacer"></div>
+    </div>
+    <div class="sticker-scroll sticker-form-scroll">
+      <section class="sticker-form-card">
+        <div class="sticker-form-title">从照片添加</div>
+        <label class="sticker-photo-picker"><span class="sticker-photo-plus">＋</span><span>选择照片，可多选</span><input id="stickerPhotoInput" type="file" accept="image/*" multiple hidden></label>
+        <div id="stickerPhotoPreview" class="sticker-preview-row"></div>
+        <p class="sticker-help">支持一次选择多张照片，之后可以逐张编辑名称。</p>
+      </section>
+      <section class="sticker-form-card">
+        <div class="sticker-form-title">通过图链添加</div>
+        <textarea id="stickerUrlInput" class="sticker-url-input" placeholder="粘贴图片链接，每行一个链接"></textarea>
+        <p class="sticker-help">支持多条图链。会尝试从链接文件名识别表情包名称，之后仍可修改。</p>
+        <button class="sticker-wide-secondary" onclick="addStickerUrls()">识别图链</button>
+        <div id="stickerUrlPreview" class="sticker-preview-row"></div>
+      </section>
+      <button class="sticker-wide-primary" onclick="continueStickerEdit()">下一步：编辑表情包名称</button>
+    </div>
+  </div>
+
+  <div id="stickerEditView" class="view">
+    <div class="nav-bar">
+      <div class="back-btn" onclick="closeStickerEditView()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></div>
+      <div class="title">编辑表情包</div>
+      <div class="sticker-nav-spacer"></div>
+    </div>
+    <div class="sticker-scroll sticker-form-scroll">
+      <section class="sticker-form-card"><div class="sticker-form-title">保存到分组</div><select id="stickerTargetGroup" class="sticker-select"></select></section>
+      <div id="stickerEditList"></div>
+      <button class="sticker-wide-primary" onclick="saveStickerItems()">保存表情包</button>
+    </div>
+  </div>
+
+  <div id="stickerGroupModal" class="sticker-modal-backdrop">
+    <div class="sticker-modal">
+      <div class="sticker-modal-title" id="stickerGroupModalTitle">新建分组</div>
+      <section class="sticker-form-card"><div class="sticker-form-title">分组名称</div><input id="stickerGroupNameInput" class="sticker-text-input" placeholder="例如：日常、搞笑、可爱"></section>
+      <section class="sticker-form-card">
+        <div class="sticker-form-title">谁可以使用这个分组</div>
+        <button id="stickerAllContactsBtn" class="sticker-wide-secondary" onclick="toggleStickerAllContacts()">全部联系人都可以使用</button>
+        <p class="sticker-help">也可以选择指定联系人，多选即可。</p>
+        <div id="stickerContactChoices" class="sticker-contact-choices"></div>
+      </section>
+      <div class="sticker-modal-actions"><button class="sticker-wide-secondary" onclick="closeStickerGroupModal()">取消</button><button class="sticker-wide-primary" onclick="saveStickerGroup()">保存</button></div>
+      <button id="stickerDeleteGroupBtn" class="sticker-delete-group" onclick="deleteStickerGroup()" style="display:none">删除这个分组</button>
+    </div>
+  </div>
+
+  <div id="momentsView" class="view">
+    <div class="moments-top-bar" id="momentsTopBar">
+      <div class="back-btn moments-glass-btn" onclick="openView('wechatView')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></div>
+      <div class="title" id="momentsTopTitle"></div>
+      <div class="action-btn moments-glass-btn" onclick="openPostMomentView()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div>
+    </div>
+    <div class="moments-scroll" onscroll="handleMomentsScroll(this)">
+      <div class="moments-cover" onclick="document.getElementById('momentCoverInput').click()"><img id="momentsCoverImg" src="" style="display:none;"><input type="file" id="momentCoverInput" accept="image/*" style="display:none" onchange="handleMomentsCover(event)"><div class="moments-user-info"><span class="moments-name" id="momentsNameDisplay">我</span><div class="moments-avatar" id="momentsAvatarDisplay">我</div><div class="moments-signature" id="momentsSignatureDisplay">这个人很懒，什么都没写...</div></div></div>
+      <div class="moments-feed" id="momentsFeed"></div>
+    </div>
+  </div>
+
+  <div id="postMomentView" class="view">
+    <div class="nav-bar">
+      <div class="back-btn" onclick="openView('momentsView')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></div>
+      <div class="title">发朋友圈</div>
+      <div class="action-btn" onclick="publishMoment()" style="background:#07c160; color:#fff; width:50px; justify-content:center; height: 32px; border-radius:4px; font-size:14px; margin-right: 5px;">发表</div>
+    </div>
+    <div class="form-container" style="background:#fff;">
+      <textarea id="momentTextInput" placeholder="这一刻的想法..." style="border:none; height:120px; padding:0; font-size:16px;"></textarea>
+      <div class="moment-img-uploader" onclick="document.getElementById('momentImgInput').click()"><img id="momentImgPreview" style="display:none;"><span id="momentImgPlus">＋</span></div>
+      <input type="file" id="momentImgInput" accept="image/*" style="display:none" onchange="handleMomentImg(event)">
+      <hr style="border:0; border-top:1px solid #f0f0f0; margin:15px 0;">
+      <div class="moment-row moment-option-row"><label><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>所在位置</label><input class="moment-plain-value" type="text" id="momentLocInput" placeholder="添加位置"></div>
+      <hr style="border:0; border-top:1px solid #f0f0f0; margin:5px 0;">
+      <div class="moment-row moment-option-row moment-select-row" onclick="openMomentContactSelect('mention')"><label><span class="moment-at-icon">@</span>提醒谁看</label><span class="moment-plain-value" id="momentMentionValue">选择联系人</span></div>
+      <hr style="border:0; border-top:1px solid #f0f0f0; margin:5px 0;">
+      <div class="moment-row moment-option-row moment-select-row" onclick="openMomentContactSelect('visibility')"><label><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 7 0 0 1 14 0v2"/></svg>不给谁看</label><span class="moment-plain-value" id="momentVisValue">选择联系人</span></div>
+    </div>
+  </div>
+
+  <div id="momentContactSelectView" class="view">
+    <div class="nav-bar">
+      <div class="back-btn" onclick="openView('postMomentView')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></div>
+      <div class="title" id="momentContactSelectTitle">选择联系人</div>
+      <div style="opacity: 0; width: 40px;"></div>
+    </div>
+    <div class="tab-content" id="momentContactSelectList"></div>
+  </div>
+
+  <div id="momentsConsoleView" class="view">
+    <div class="nav-bar"><div class="back-btn" onclick="openView('myHomeView')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></div><div class="title">朋友圈控制台</div><div class="action-btn" onclick="saveMomentsConsole()">保存</div></div>
+    <div class="form-container moments-console-form">
+      <div class="console-intro">管理联系人参与本地模拟朋友圈的权限与生成频率。生成内容只会显示在 OnceTalk 内。</div>
+      <div class="console-card console-switch-card"><div><div class="console-card-title">朋友圈生成</div><div class="console-card-sub">关闭后暂停自动生成和手动生成</div></div><label class="console-switch"><input type="checkbox" id="aiMomentsEnabled"><span></span></label></div>
+      <section class="console-card permission-card" id="permissionCard"><div class="permission-header" onclick="togglePermission()"><div><div class="console-card-title">联系人发布权限</div><div class="console-card-sub" id="permissionSummary">已启用 0 位联系人</div></div><div class="permission-chevron" id="permissionArrow">⌄</div></div><div class="permission-content" id="permissionContent"><div class="permission-desc">开启后，该联系人可以参与本地模拟动态生成</div><div id="aiMomentsBotList" class="bot-scroll-list"></div></div></section>
+      <div class="console-card"><div class="console-card-title">自动生成设置</div><div class="console-setting-row"><label>每次生成数量</label><input type="number" id="aiPostCountInput" min="1" max="5" value="1"></div><div class="console-setting-row"><label>生成间隔（分钟）</label><input type="number" id="aiPostIntervalInput" min="1" max="10080" value="60"></div><div class="console-card-sub">自动生成只会在 OnceTalk 页面运行期间执行</div></div>
+      <div class="console-card"><div class="console-card-title">指定联系人立即生成</div><div class="console-setting-row"><select id="forcePostSelect"><option value="">选择联系人</option></select><button class="console-action-btn" onclick="forceSpecificAiMoment()">立即生成</button></div><button class="console-secondary-btn" onclick="randomThreeAiMoments()">随机生成 3 条动态</button></div>
+      <div class="console-card"><div class="console-stat-row"><div><div class="console-card-title">今日已生成</div><div class="console-stat-number" id="aiTodayCount">0</div></div><div class="console-card-sub" id="aiLastGenerated">暂无生成记录</div></div><div class="console-card-sub" style="margin-top:12px">最近生成记录</div><div id="aiMomentHistory" class="console-history">暂无记录</div></div>
+      <div class="console-card"><div class="console-card-title">禁止评论我动态的角色</div><div class="console-card-sub">此设置只影响自动评论，不影响发圈权限</div><div id="aiMomentsBlockList" class="bot-scroll-list"></div></div>
+    </div>
+  </div>
+
+  <div id="momentCommentBar" class="moment-comment-bar" style="display:none;">
+    <input type="text" id="momentCommentInput" placeholder="评论...">
+    <button onclick="submitMomentComment()">发送</button>
+  </div>
+
+  <div id="worldBookMainView" class="view"><div class="nav-bar"><div class="back-btn" onclick="openView('desktop')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></div><div class="title">世界书设定</div><div class="action-btn" onclick="openWorldBookForm()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></div></div><div class="tab-content" id="wbListContainer"></div></div>
+  <div id="worldBookFormView" class="view"><div class="nav-bar"><div class="back-btn" onclick="openView('worldBookMainView')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></div><div class="title" id="wbFormTitle">添加词条</div><div style="opacity: 0; width: 40px;"></div></div><div class="form-container"><div class="form-group"><label>作用范围</label><select id="formWbBindContact"></select></div><div class="form-group"><label>触发方式</label><select id="formWbTriggerMode" onchange="toggleWbTriggerMode()"><option value="keyword">关键词触发</option><option value="always">一直激活</option></select></div><div class="form-group" id="wbKeywordGroup"><label>触发关键词</label><input type="text" id="formWbKeywords" placeholder="例: 魔法,魔杖"></div><div class="form-group"><label>插入内容</label><textarea id="formWbContent" placeholder="设定细节..."></textarea></div><div class="form-group"><label>注入位置</label><select id="formWbPosition"><option value="system_before">系统提示词 前</option><option value="system_after" selected>系统提示词 后</option><option value="user_before">消息 前</option><option value="user_after">消息 后</option></select></div><button class="submit-btn" onclick="saveWorldBook()">保存设定</button><button class="delete-btn" onclick="deleteWorldBook()" id="deleteWbBtn" style="display: none;">删除</button></div></div>
+  
+  <div id="chatRoom" class="view">
+    <div class="nav-bar">
+      <div class="back-btn" onclick="openView('wechatView')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></div>
+      <div class="title"><span id="chatRoomTitle">聊天</span><span id="typingStatus" class="typing-status">正在输入...</span></div>
+      <div class="action-btn" onclick="openChatSettingsView()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></div>
+    </div>
+    <div class="chat-history" id="chatHistory"></div>
+    <div class="chat-input-area"><textarea id="msgInput" rows="1" placeholder="输入内容..."></textarea><button class="send-btn" id="sendMsgBtn" onclick="sendMessage()">发送</button></div>
+  </div>
+  
+  <div id="chatSettingsView" class="view">
+    <div class="nav-bar"><div class="back-btn" onclick="openView('chatRoom')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></div><div class="title">聊天设置</div><div class="action-btn" onclick="saveChatSettings()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div></div>
+    <div class="form-container">
+      <div class="form-group"><label>设置备注名 (仅在聊天中显示)</label><input type="text" id="chatRemarkInput" placeholder="输入你想给它的备注..."></div>
+      <div class="form-group"><label>AI 读取上下文记忆轮数</label><div style="font-size:12px; color:#888; margin-bottom: 5px;">1轮 = 你发一句 + AI回一句。默认20轮。设得越高，AI 记忆越长，但会更耗费 Token。</div><input type="number" id="chatMemoryTurnsInput" placeholder="输入纯数字，默认20"></div>
+    </div>
+  </div>
+
+  <div id="settingsView" class="view">
+    <div class="nav-bar"><div class="back-btn" onclick="openView('desktop')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></div><div class="title">API 设置</div><div style="opacity: 0; width: 40px;"></div></div>
+    <div class="form-container" style="overflow-y: auto;">
+      <div class="form-group">
+        <label>API Key (密钥)</label>
+        <div class="password-wrapper">
+          <input type="password" id="apiKeyInput" placeholder="填入 API Key">
+          <span class="toggle-eye" id="apiKeyEye" onclick="toggleApiKeyVisibility()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></span>
+        </div>
+      </div>
+      <div class="form-group"><label>API 基础地址</label><input type="text" id="apiUrlInput" placeholder="例如: https://api.openai.com/v1"></div>
+      <hr style="border:0; border-top:1px dashed #ccc; margin: 5px 0;">
+      <div class="form-group"><label>选择对话模型</label><div style="display: flex; gap: 8px;"><select id="apiModelInput" style="flex: 1;"><option value="">请先点击右侧获取</option></select><button onclick="fetchModels()" style="background: #000; color: white; border: none; border-radius: 6px; padding: 0 12px; cursor: pointer; white-space: nowrap;">获取列表</button></div></div>
+      <div id="statusInfo" style="font-size: 13px; color: #666; line-height: 1.4; text-align: center; padding: 8px; border-radius: 4px; background: #f0f0f0; display: none;"></div>
+      <button class="submit-btn" onclick="saveSettings()" style="margin-top: 10px;">保存配置</button>
+      <hr style="border:0; border-top:1px dashed #ccc; margin: 5px 0;">
+      <div class="form-group"><label>锁屏密码设置</label><div style="font-size:12px; color:#555; margin-bottom: 5px;" id="currentPasscodeHint">当前锁定密码: <strong style="letter-spacing: 2px;">0000</strong></div><input type="password" id="oldPasscode" placeholder="输入原密码进行验证" maxlength="4"><input type="password" id="newPasscode" placeholder="新密码 (4位纯数字)" maxlength="4" style="margin-top:5px;"><button class="delete-btn" style="padding: 8px 12px; font-size: 14px; margin-top:5px;" onclick="changePasscode()">修改锁屏密码</button></div>
+    </div>
+
+  </div>
+
+  <!-- 新增 AI 角色界面 -->
+<div id="addBotView" class="view">
+    <div class="nav-bar">
+        <div class="back-btn" onclick="hideView('addBotView')">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </div>
+        <div class="title">添加AI角色</div>
+        <div class="action-btn" style="pointer-events: none;"></div>
+    </div>
+    
+    <div class="form-container">
+        <!-- 上传头像 -->
+        <div style="display: flex; justify-content: center; margin-bottom: 20px;">
+            <div class="avatar-uploader" onclick="document.getElementById('newBotAvatarInput').click()">
+                <img id="newBotAvatarPreview" src="" style="display:none;">
+                <span id="newBotAvatarText">上传头像</span>
+            </div>
+            <input type="file" id="newBotAvatarInput" accept="image/*" style="display:none;" onchange="previewNewBotAvatar(event)">
+        </div>
+
+        <div class="form-group">
+            <label>AI 昵称</label>
+            <input type="text" id="newBotName" placeholder="给这个AI起个名字，如：诸葛亮">
+        </div>
+        <div class="form-group">
+            <label>人设 / 提示词 (Prompt)</label>
+            <textarea id="newBotPrompt" placeholder="描述它的性格、说话语气和背景。比如：你现在是三国时期的诸葛亮，说话带古风..."></textarea>
+        </div>
+        <div class="form-group">
+            <label>个性签名 (显示在列表)</label>
+            <input type="text" id="newBotDesc" placeholder="一句话介绍，如：鞠躬尽瘁，死而后已">
+        </div>
+        
+        <button class="submit-btn" onclick="saveNewBot()">保存并添加</button>
+    </div>
+</div>
+
+<!-- 桌面小组件编辑窗口 -->
+<div id="desktopWidgetEditor"></div>
+
+<!-- OnceTalk 全局状态与通知锁屏 -->
+<script src="js/app-state.js"></script>
+<script src="js/notifications-lockscreen.js"></script>
+<!-- 个人主页、页面导航与设置 -->
+<script src="js/profile-navigation.js"></script>
+<script src="js/settings-api.js"></script>
+<!-- 主题：壁纸字体、图标与全局外观 -->
+<script src="js/theme-wallpaper-font.js"></script>
+<script src="js/theme-icons-appearance.js"></script>
+<!-- 世界书：数据渲染与编辑 -->
+<script src="js/worldbook-data.js"></script>
+<script src="js/worldbook-editor.js"></script>
+<!-- 联系人与聊天：联系人管理、消息收发 -->
+<script src="js/contacts-chat.js"></script>
+<script src="js/chat-messaging.js"></script>
+<!-- 朋友圈模块 -->
+<script src="js/moments-core.js"></script>
+<script src="js/moments-publish.js"></script>
+<script src="js/moments-feed.js"></script>
+<script src="js/moments-console.js"></script>
+<script src="js/moments-ai.js"></script>
+<!-- 表情包管理与 AI 表情包发送 -->
+<script src="js/stickers.js"></script>
+<!-- 桌面：布局拖拽、小组件数据与渲染 -->
+<script src="js/desktop-layout.js"></script>
+<script src="js/desktop-widgets.js"></script>
+<script src="js/desktop-widget-render.js"></script>
+<!-- 启动系统 -->
+<script src="js/startup.js"></script>
+</body>
+</html>
